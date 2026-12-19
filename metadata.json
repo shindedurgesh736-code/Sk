@@ -1,0 +1,6 @@
+{
+  "name": "ULTRON AI – Personal AI Assistant",
+  "description": "Futuristic neon red personal AI assistant with voice recognition in Hindi & English, mobile controls, offline intelligence, and Gemini integration.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

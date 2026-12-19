@@ -1,0 +1,157 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --ultron-red: #ff1a35;
+    --ultron-red-glow: rgba(255, 26, 53, 0.45);
+    --ultron-red-deep: #7f0914;
+    --ultron-dark: #070002;
+    --ultron-card: rgba(18, 4, 8, 0.75);
+    --ultron-border: rgba(255, 26, 53, 0.22);
+  }
+
+  body {
+    font-family: var(--font-display);
+    background-color: #050002;
+    color: #f1f5f9;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Neon Red & Cyber Glowing Utilities */
+.shadow-neon-red {
+  box-shadow: 0 0 20px rgba(255, 26, 53, 0.35), 0 0 40px rgba(255, 26, 53, 0.15);
+}
+
+.shadow-neon-red-sm {
+  box-shadow: 0 0 10px rgba(255, 26, 53, 0.3);
+}
+
+.shadow-neon-red-lg {
+  box-shadow: 0 0 35px rgba(255, 26, 53, 0.5), 0 0 70px rgba(255, 26, 53, 0.2);
+}
+
+.text-glow-red {
+  text-shadow: 0 0 12px rgba(255, 30, 60, 0.8), 0 0 24px rgba(255, 30, 60, 0.4);
+}
+
+.border-ultron {
+  border-color: rgba(255, 35, 60, 0.25);
+}
+
+.bg-glass-card {
+  background: linear-gradient(135deg, rgba(20, 3, 7, 0.82) 0%, rgba(10, 2, 4, 0.88) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 35, 60, 0.2);
+}
+
+.bg-glass-card-hover:hover {
+  border-color: rgba(255, 50, 75, 0.45);
+  box-shadow: 0 0 20px rgba(255, 26, 53, 0.2);
+}
+
+/* Arc Reactor Spin Animations */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spin-slow-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes pulse-reactor {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.9;
+    filter: drop-shadow(0 0 16px rgba(255, 26, 53, 0.7));
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 1;
+    filter: drop-shadow(0 0 32px rgba(255, 26, 53, 0.95));
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 0.4;
+  }
+  100% {
+    transform: scale(0.9);
+    opacity: 0.8;
+  }
+}
+
+@keyframes scanline {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(1000%);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 22s linear infinite;
+}
+
+.animate-spin-slow-reverse {
+  animation: spin-slow-reverse 16s linear infinite;
+}
+
+.animate-spin-medium {
+  animation: spin-slow 9s linear infinite;
+}
+
+.animate-spin-fast {
+  animation: spin-slow 3s linear infinite;
+}
+
+.animate-pulse-reactor {
+  animation: pulse-reactor 2.5s ease-in-out infinite;
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 3s ease-in-out infinite;
+}
+
+/* Custom Cyber Scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080103;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #47080e;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ff1a35;
+}

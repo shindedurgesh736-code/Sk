@@ -1,0 +1,17 @@
+{
+  "short_name": "ULTRON AI",
+  "name": "ULTRON AI – Your Personal AI Assistant",
+  "icons": [
+    {
+      "src": "/src/assets/images/ultron_ai_emblem_1797683139968.jpg",
+      "type": "image/jpeg",
+      "sizes": "512x512",
+      "purpose": "any maskable"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#050002",
+  "theme_color": "#ff1a35",
+  "display": "standalone",
+  "orientation": "portrait"
+}
