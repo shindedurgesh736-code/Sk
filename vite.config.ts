@@ -32,6 +32,22 @@ export default defineConfig(() => {
         name: 'gemini-api-server',
         configureServer(server) {
           server.middlewares.use(async (req, res, next) => {
+            // Serve real APK download directly
+            if (req.url === '/ULTRON_AI_Assistant_v1.0.0.apk' || req.url === '/api/download-apk') {
+              const apkFile = path.resolve(__dirname, 'public/ULTRON_AI_Assistant_v1.0.0.apk');
+              if (fs.existsSync(apkFile)) {
+                const stat = fs.statSync(apkFile);
+                res.writeHead(200, {
+                  'Content-Type': 'application/vnd.android.package-archive',
+                  'Content-Length': stat.size,
+                  'Content-Disposition': 'attachment; filename="ULTRON_AI_Assistant_v1.0.0.apk"',
+                  'Cache-Control': 'no-cache',
+                });
+                fs.createReadStream(apkFile).pipe(res);
+                return;
+              }
+            }
+
             if (!req.url?.startsWith('/api/gemini/')) {
               return next();
             }

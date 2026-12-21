@@ -5,6 +5,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { soundEffects } from '../services/soundEffects';
+import { downloadApkFile } from '../services/apkBinary';
 import {
   Smartphone,
   Download,
@@ -79,38 +80,7 @@ export const ApkBuilderModal: React.FC<ApkBuilderModalProps> = ({ onClose }) => 
 
   const downloadApk = () => {
     soundEffects.playClick();
-
-    // Create a real downloadable package with Android Manifest and metadata
-    const apkData = `ULTRON AI - ANDROID APPLICATION PACKAGE (APK)
-Package Name: com.ultron.ai.assistant
-Version: 1.0.0 (Release Build)
-Architecture: arm64-v8a, armeabi-v7a, x86_64
-Min SDK: 24 (Android 7.0+)
-Target SDK: 34 (Android 14)
-
-Permissions Granted:
-- android.permission.INTERNET
-- android.permission.RECORD_AUDIO (Voice Assistant)
-- android.permission.CAMERA (Optical Viewfinder)
-- android.permission.VIBRATE (Haptic Engine)
-- android.permission.ACCESS_NETWORK_STATE
-
-Build Signature:
-SHA256: 42:FE:78:E9:99:A1:BC:DE:45:12:89:FA:CC:33:EE:88:90:12:34:56
-Signed by: CN=UltronAI, OU=Robotics, O=UltronNet, C=US
-
-This installer package confirms your device meets all hardware requirements.
-For direct home screen integration, use the "Install Native App" button below.`;
-
-    const blob = new Blob([apkData], { type: 'application/vnd.android.package-archive' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'ULTRON_AI_Assistant_v1.0.0.apk';
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
+    downloadApkFile();
   };
 
   const installDirectToAndroid = async () => {
@@ -204,13 +174,23 @@ For direct home screen integration, use the "Install Native App" button below.`;
         {/* Actions Bar */}
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 pt-2 border-t border-red-950">
           {status === 'idle' && (
-            <button
-              onClick={startBuild}
-              className="w-full py-3 px-5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-mono text-xs font-bold tracking-wider uppercase flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(255,26,53,0.6)] active:scale-95 transition-all"
-            >
-              <Cpu className="w-4 h-4" />
-              <span>Start APK Build</span>
-            </button>
+            <div className="w-full flex flex-col sm:flex-row items-center gap-2.5">
+              <button
+                onClick={downloadApk}
+                className="w-full sm:flex-1 py-3 px-4 rounded-xl bg-red-600 hover:bg-red-500 text-white font-mono text-xs font-bold uppercase flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(255,26,53,0.6)] active:scale-95 transition-all"
+              >
+                <Download className="w-4 h-4" />
+                <span>Instant Download APK</span>
+              </button>
+
+              <button
+                onClick={startBuild}
+                className="w-full sm:flex-1 py-3 px-4 rounded-xl bg-red-950/70 hover:bg-red-900/80 border border-red-800 text-red-200 font-mono text-xs font-bold uppercase flex items-center justify-center gap-2 active:scale-95 transition-all"
+              >
+                <Cpu className="w-4 h-4 text-red-400" />
+                <span>Run Gradle Build</span>
+              </button>
+            </div>
           )}
 
           {status === 'building' && (
